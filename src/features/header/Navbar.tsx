@@ -1,24 +1,68 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
-// import assets
+// import icons
 import logo from "../../assets/icons/logo.svg";
 import closeIcon from "../../assets/icons/close-icon.svg";
 import hamburger from "../../assets/icons/hamburger.svg";
 import searchIcon from "../../assets/icons/search-icon.svg";
 import wishlistIcon from "../../assets/icons/wishlist-icon.svg";
+import chatIcon from "../../assets/icons/chat-icon.svg";
+import bellIcon from "../../assets/icons/bell-icon.svg";
+import sellIcon from "../../assets/icons/sell-button.svg";
+import userIcon from "../../assets/icons/user-icon.svg";
 
 // importing component
 import MobileMenu from "./components/MobileMenu";
+
+// import types
+import type { NavItem } from "./types";
+
+const navItems: NavItem[] = [
+  {
+    name: "Chat",
+    icon: {
+      src: chatIcon,
+      alt: "chat icon",
+    },
+    link: "/",
+  },
+  {
+    name: "Notification",
+    icon: {
+      src: bellIcon,
+      alt: "bell icon",
+    },
+    link: "/",
+  },
+  {
+    name: "Profile",
+    icon: {
+      src: userIcon,
+      alt: "user icon",
+    },
+    onClick() {
+      console.log("user button clicked");
+    },
+  },
+  {
+    name: "Sell",
+    icon: {
+      src: sellIcon,
+      alt: "sell icon",
+    },
+    link: "/sell",
+  },
+];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
     <>
-      <div>
-        <div className="sticky flex items-center px-2 pt-2">
-          <div className="flex size-10 items-center justify-center">
+      <div className="mx-auto bg-[#eff1f3] py-4 lg:flex lg:px-4">
+        <div className="sticky flex items-center px-2">
+          <div className="flex size-10 items-center justify-center lg:hidden">
             {isMenuOpen ? (
               <img
                 onClick={() => setIsMenuOpen(false)}
@@ -33,32 +77,85 @@ const Navbar = () => {
               />
             )}
           </div>
-          <Link to={"/"} className="pl-2">
-            <img className="w-12" src={logo} alt="olx logo" />
+          <Link to={"/"} className="">
+            <img className="w-16" src={logo} alt="olx logo" />
           </Link>
         </div>
 
         <MobileMenu isMenuOpen={isMenuOpen} />
-      </div>
-      {/* search bar and wishlist */}
-      <div className="flex items-center justify-between gap-x-2 pr-2">
-        <div className="w-full pl-4">
-          <label
-            className="flex h-10 space-x-4 rounded-sm border-2 px-4 py-2"
-            htmlFor="searchInput"
-          >
-            <img src={searchIcon} alt="search icon" />
-            <input
-              id="searchInput"
-              className="focus:outline-none"
-              type="search"
-              placeholder="Search"
-            />
-          </label>
+        {/* search bar and wishlist */}
+        <div className="flex w-full items-center justify-between gap-x-2 pr-2">
+          <div className="w-full pl-4">
+            <label
+              className="flex h-10 justify-between rounded-sm border-2 lg:h-12"
+              htmlFor="searchInput"
+            >
+              <div className="flex gap-x-4 px-4 py-2">
+                <img src={searchIcon} alt="search icon" />
+                <input
+                  id="searchInput"
+                  className="focus:outline-none"
+                  type="search"
+                  placeholder="Search"
+                />
+              </div>
+              <button className="w-12 bg-black hover:cursor-pointer">
+                {/* search icon */}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20px"
+                  height="20px"
+                  viewBox="0 0 1024 1024"
+                  data-aut-id="icon"
+                  className="mx-auto my-auto"
+                  fillRule="evenodd"
+                >
+                  <path
+                    className="rui-w4DG7"
+                    fill="white"
+                    d="M448 725.333c-152.917 0-277.333-124.416-277.333-277.333s124.416-277.333 277.333-277.333c152.917 0 277.333 124.416 277.333 277.333s-124.416 277.333-277.333 277.333v0zM884.437 824.107v0.021l-151.915-151.936c48.768-61.781 78.144-139.541 78.144-224.192 0-199.979-162.688-362.667-362.667-362.667s-362.667 162.688-362.667 362.667c0 199.979 162.688 362.667 362.667 362.667 84.629 0 162.411-29.376 224.171-78.144l206.144 206.144h60.352v-60.331l-54.229-54.229z"
+                  />
+                </svg>
+              </button>
+            </label>
+          </div>
+          <button className="flex size-12 cursor-pointer items-center justify-center">
+            <img className="w-6" src={wishlistIcon} alt="wishlist icon" />
+          </button>
         </div>
-        <button className="flex size-12 items-center justify-center">
-          <img className="w-6" src={wishlistIcon} alt="wishlist icon" />
-        </button>
+        {/* lg screen menus */}
+        <div className="hidden items-center gap-x-4 lg:flex">
+          {navItems.map((item, index) =>
+            typeof item.link === "string" ? (
+              <Link
+                className="flex h-12 items-center justify-center"
+                key={index}
+                to={item.link}
+              >
+                {item.name === "Sell" ? (
+                  <img
+                    className="h-[70px] pl-3"
+                    src={item.icon.src}
+                    alt={item.icon.src}
+                  />
+                ) : (
+                  <img
+                    className="h-8"
+                    src={item.icon.src}
+                    alt={item.icon.src}
+                  />
+                )}
+              </Link>
+            ) : (
+              <img
+                className="h-12 cursor-pointer"
+                key={index}
+                src={item.icon.src}
+                alt={item.icon.alt}
+              />
+            ),
+          )}
+        </div>
       </div>
     </>
   );

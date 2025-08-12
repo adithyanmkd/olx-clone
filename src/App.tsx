@@ -12,6 +12,9 @@ function App() {
     <>
       <div className="min-h-screen w-full font-sans">
         <Navbar />
+        {/* product section started */}
+        <section></section>
+        {/* product section ended */}
       </div>
     </>
   );

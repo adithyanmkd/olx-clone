@@ -13,55 +13,62 @@ import type { NavItem } from "../types";
 export const mainMenus: NavItem[] = [
   {
     name: "Start selling",
-    img: {
+    icon: {
       src: cameraIcon,
       alt: "camera icon",
     },
+    link: "/",
   },
   {
     name: "My ADS",
-    img: {
+    icon: {
       src: listIcon,
       alt: "my ads icon",
     },
+    link: "/",
   },
   {
     name: "Wishlist",
-    img: {
+    icon: {
       src: wishlistIcon,
       alt: "wishlist icon",
     },
+    link: "/",
   },
   {
     name: "Elite packages for Buyers",
-    img: {
+    icon: {
       src: eliteIcon,
       alt: "my ads icon",
     },
     isNew: true,
+    link: "/",
   },
   {
     name: "Chat",
-    img: {
+    icon: {
       src: chatIcon,
-      alt: "chatIcon icon",
+      alt: "chat icon",
     },
+    link: "/",
   },
 ];
 
 export const supportAndLanguage: NavItem[] = [
   {
     name: "Help",
-    img: {
+    icon: {
       src: helpIcon,
       alt: "help icon",
     },
+    link: "/",
   },
   {
     name: "Select language",
-    img: {
+    icon: {
       src: worldIcon,
       alt: "world icon",
     },
+    link: "/",
   },
 ];

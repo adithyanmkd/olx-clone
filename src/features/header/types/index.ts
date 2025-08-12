@@ -1,8 +1,20 @@
-export type NavItem = {
-  img: {
+type BaseNavItem = {
+  name: string;
+  icon: {
     src: string;
     alt: string;
   };
-  name: string;
   isNew?: boolean;
 };
+
+type LinkNavItem = BaseNavItem & {
+  link: string;
+  onClick?: never;
+};
+
+type ActionNavItem = BaseNavItem & {
+  link?: never;
+  onClick: () => void;
+};
+
+export type NavItem = LinkNavItem | ActionNavItem;
